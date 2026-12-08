@@ -1,0 +1,22 @@
+# Control de versiones
+.git
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Cache de Python
+__pycache__/
+*.pyc
+
+# Archivos innecesarios para el despliegue
+data/
+notebooks/
+outputs/
+*.json.gz
+
+# Configuraciones locales
+.vscode/
+.DS_Store
+.env
+.env.*
