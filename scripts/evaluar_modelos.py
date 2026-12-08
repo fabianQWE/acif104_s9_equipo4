@@ -7,7 +7,8 @@ Requiere haber ejecutado antes scripts/entrenar_modelos.py (usa los modelos de m
   3. Genera matriz de confusion, curvas ROC y Precision-Recall por clase.
   4. SHAP global (importancia media) y local (casos particulares) sobre el MLP.
   5. Aplica el modelo a los CVE reales sin calificacion (valor operativo).
-Salidas: outputs/tablas/test_*.csv, outputs/figuras/fig09-fig13, outputs/tablas/shap_*.csv
+Salidas: outputs/tablas/test_*.csv, outputs/figuras/fig09-fig13, outputs/tablas/shap_*.csv,
+         data/ejemplo_lote_sin_calificar.csv
 """
 import os
 import sys
@@ -24,7 +25,7 @@ import seaborn as sns
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import (cargar_datos, preparar_entradas, particionar, conjunto_inferencia,
-                   CLASES, SEMILLA, RUTA_MODELOS, RUTA_FIG, RUTA_TAB)
+                   CLASES, SEMILLA, RUTA_MODELOS, RUTA_FIG, RUTA_TAB, RUTA_DATOS)
 from sklearn.metrics import (classification_report, confusion_matrix, roc_curve, auc,
                              precision_recall_curve, average_precision_score,
                              f1_score, roc_auc_score, recall_score, precision_score, accuracy_score)
@@ -175,6 +176,10 @@ for c in locales:
 
 # ---------------------------------------------------------------- valor operativo: CVE sin calificar
 inf = conjunto_inferencia(df)
+# Lote de ejemplo para probar la pestana "Procesar lote CSV" del frontend: 300 CVE vigentes sin
+# calificar (muestra aleatoria, semilla 1), solo con las columnas disponibles al publicar.
+inf.sample(1500, random_state=1).head(300)[["cve_id", "published_date", "source_identifier", "cwe_id",
+    "reference_count", "description"]].to_csv(os.path.join(os.path.dirname(RUTA_DATOS), "ejemplo_lote_sin_calificar.csv"), index=False)
 p_inf = mlp.predict(entrada_mlp(preparar_entradas(inf)), batch_size=1024, verbose=0)
 dist = pd.Series(p_inf.argmax(1)).map(dict(enumerate(CLASES))).value_counts().reindex(CLASES)
 op = pd.DataFrame({"n_predichos": dist, "pct": (dist / dist.sum() * 100).round(2)})
