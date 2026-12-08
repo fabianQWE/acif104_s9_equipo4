@@ -1,0 +1,13 @@
+{
+    "fecha": "2026-12-08T23:05:04.828630+00:00",
+    "responsable": "Alvaro Vergara",
+    "tipo_datos": "Casos sinteticos de prueba funcional",
+    "pruebas_ejecutadas": 13,
+    "pruebas_aprobadas": 13,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "resultado_exitoso": true,
+    "detalle_fallos": [],
+    "detalle_errores": []
+}
