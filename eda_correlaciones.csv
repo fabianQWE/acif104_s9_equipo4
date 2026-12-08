@@ -1,0 +1,6 @@
+,reference_count,base_score,exploitability_score,impact_score,largo_desc
+reference_count,1.0,-0.007,0.058,-0.033,0.208
+base_score,-0.007,1.0,0.367,0.848,0.006
+exploitability_score,0.058,0.367,1.0,-0.163,-0.012
+impact_score,-0.033,0.848,-0.163,1.0,0.014
+largo_desc,0.208,0.006,-0.012,0.014,1.0

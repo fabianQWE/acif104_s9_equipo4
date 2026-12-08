@@ -1,0 +1,106 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796746741.679273     232 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796746743.718312     232 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== 1. Particion ==
+               entrenamiento  validacion  prueba
+base_severity                                   
+LOW                     2243         480     481
+MEDIUM                 20877        4474    4474
+HIGH                   20809        4459    4459
+CRITICAL                5696        1221    1220
+TOTAL                  49625       10634   10634
+Dimension TF-IDF + tabular: (49625, 20074)
+Pesos de clase (balanced): [5.53 0.59 0.6  2.18]
+== 2. No supervisado (K-means) ==
+   {'k': 4, 'silueta': 0.084, 'ARI_vs_severidad': 0.007, 'f1_macro_val': 0.248}
+   {'k': 8, 'silueta': 0.122, 'ARI_vs_severidad': 0.0, 'f1_macro_val': 0.249}
+   {'k': 16, 'silueta': 0.176, 'ARI_vs_severidad': 0.002, 'f1_macro_val': 0.264}
+  K-means (k=16) + clase mayoritaria F1m=0.264 AUC=0.634 RecCRIT=0.000 t=0s
+   {'k': 32, 'silueta': 0.195, 'ARI_vs_severidad': 0.007, 'f1_macro_val': 0.284}
+== 3. Machine Learning ==
+  Regresion Logistica multinomial (L2) F1m=0.579 AUC=0.853 RecCRIT=0.659 t=19s
+  SVM lineal calibrada               F1m=0.564 AUC=0.858 RecCRIT=0.373 t=34s
+  Random Forest (200 arboles)        F1m=0.545 AUC=0.858 RecCRIT=0.297 t=80s
+== 4. Deep Learning ==
+[1m 1/49[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m3s[0m 71ms/step[1m 4/49[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 19ms/step[1m 7/49[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 19ms/step[1m10/49[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m0s[0m 19ms/step[1m14/49[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m0s[0m 18ms/step[1m18/49[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 18ms/step[1m21/49[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 18ms/step[1m24/49[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 19ms/step[1m27/49[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 19ms/step[1m30/49[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 20ms/step[1m32/49[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 20ms/step[1m35/49[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 21ms/step[1m37/49[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 21ms/step[1m40/49[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 21ms/step[1m43/49[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 21ms/step[1m45/49[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 22ms/step[1m47/49[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 22ms/step[1m49/49[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 22ms/step
+[1m49/49[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 22ms/step
+-- MLP 256-128-64 (TF-IDF 5k + tabular)
+Epoch 1/20
+194/194 - 7s - 36ms/step - accuracy: 0.4008 - loss: 1.2154 - val_accuracy: 0.2900 - val_loss: 1.2562
+Epoch 2/20
+194/194 - 4s - 20ms/step - accuracy: 0.5340 - loss: 0.8788 - val_accuracy: 0.6124 - val_loss: 0.9707
+Epoch 3/20
+194/194 - 5s - 24ms/step - accuracy: 0.6115 - loss: 0.7344 - val_accuracy: 0.6447 - val_loss: 0.7965
+Epoch 4/20
+194/194 - 5s - 27ms/step - accuracy: 0.6636 - loss: 0.6242 - val_accuracy: 0.6494 - val_loss: 0.7801
+Epoch 5/20
+194/194 - 6s - 29ms/step - accuracy: 0.7055 - loss: 0.5420 - val_accuracy: 0.6626 - val_loss: 0.8002
+Epoch 6/20
+194/194 - 3s - 18ms/step - accuracy: 0.7401 - loss: 0.4770 - val_accuracy: 0.6629 - val_loss: 0.8456
+Epoch 7/20
+194/194 - 4s - 20ms/step - accuracy: 0.7730 - loss: 0.4108 - val_accuracy: 0.6610 - val_loss: 0.9065
+  MLP 256-128-64 (TF-IDF 5k + tabular) F1m=0.594 AUC=0.862 RecCRIT=0.666 t=35s
+-- CNN-1D (embeddings + filtros 3/5)
+Epoch 1/10
+194/194 - 25s - 127ms/step - accuracy: 0.3920 - loss: 1.1479 - val_accuracy: 0.5143 - val_loss: 1.0166
+Epoch 2/10
+194/194 - 24s - 125ms/step - accuracy: 0.5703 - loss: 0.8108 - val_accuracy: 0.5972 - val_loss: 0.8949
+Epoch 3/10
+194/194 - 23s - 119ms/step - accuracy: 0.6883 - loss: 0.5915 - val_accuracy: 0.6465 - val_loss: 0.8249
+Epoch 4/10
+194/194 - 22s - 114ms/step - accuracy: 0.7760 - loss: 0.4186 - val_accuracy: 0.6669 - val_loss: 0.8290
+Epoch 5/10
+194/194 - 24s - 124ms/step - accuracy: 0.8356 - loss: 0.3155 - val_accuracy: 0.6652 - val_loss: 0.9162
+/usr/local/lib/python3.13/site-packages/keras/src/layers/layer.py:1102: UserWarning: Layer 'bidirectional' (of type Bidirectional) was passed an input with a mask attached to it. However, this layer does not support masking and will therefore destroy the mask information. Downstream layers will not see the mask.
+  warnings.warn(
+  CNN-1D (embeddings + filtros 3/5)  F1m=0.588 AUC=0.866 RecCRIT=0.658 t=135s
+-- Bi-LSTM 48 u. (embeddings)
+Epoch 1/6
+/usr/local/lib/python3.13/site-packages/keras/src/layers/layer.py:1102: UserWarning: Layer 'forward_lstm' (of type LSTM) was passed an input with a mask attached to it. However, this layer does not support masking and will therefore destroy the mask information. Downstream layers will not see the mask.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/keras/src/layers/layer.py:1102: UserWarning: Layer 'backward_lstm' (of type LSTM) was passed an input with a mask attached to it. However, this layer does not support masking and will therefore destroy the mask information. Downstream layers will not see the mask.
+  warnings.warn(
+E0000 00:00:1796747099.536805     232 util.cc:131] oneDNN supports DT_BOOL only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+194/194 - 43s - 221ms/step - accuracy: 0.3842 - loss: 1.1223 - val_accuracy: 0.5235 - val_loss: 1.0128
+Epoch 2/6
+194/194 - 36s - 184ms/step - accuracy: 0.5830 - loss: 0.7869 - val_accuracy: 0.5845 - val_loss: 0.9205
+Epoch 3/6
+194/194 - 38s - 194ms/step - accuracy: 0.6681 - loss: 0.6099 - val_accuracy: 0.6065 - val_loss: 0.9127
+Epoch 4/6
+194/194 - 38s - 194ms/step - accuracy: 0.7159 - loss: 0.5128 - val_accuracy: 0.6014 - val_loss: 0.9916
+Epoch 5/6
+194/194 - 35s - 182ms/step - accuracy: 0.7524 - loss: 0.4441 - val_accuracy: 0.6409 - val_loss: 0.9829
+  Bi-LSTM 48 u. (embeddings)         F1m=0.550 AUC=0.839 RecCRIT=0.661 t=189s
+== 5. Balanceo ==
+  RegLog   0. Sin balanceo            F1m=0.582 RecLOW=0.296 RecCRIT=0.432 n=49625
+Epoch 1/20
+194/194 - 7s - 37ms/step - accuracy: 0.5206 - loss: 1.1643 - val_accuracy: 0.5187 - val_loss: 1.0635
+Epoch 2/20
+194/194 - 3s - 17ms/step - accuracy: 0.6548 - loss: 0.8264 - val_accuracy: 0.6383 - val_loss: 0.8928
+Epoch 3/20
+194/194 - 3s - 17ms/step - accuracy: 0.7001 - loss: 0.7208 - val_accuracy: 0.6737 - val_loss: 0.7532
+Epoch 4/20
+194/194 - 3s - 16ms/step - accuracy: 0.7374 - loss: 0.6362 - val_accuracy: 0.6907 - val_loss: 0.7442
+Epoch 5/20
+194/194 - 3s - 16ms/step - accuracy: 0.7710 - loss: 0.5618 - val_accuracy: 0.6860 - val_loss: 0.7941
+Epoch 6/20
+194/194 - 3s - 15ms/step - accuracy: 0.8044 - loss: 0.4834 - val_accuracy: 0.6875 - val_loss: 0.8757
+Epoch 7/20
+194/194 - 3s - 16ms/step - accuracy: 0.8355 - loss: 0.4142 - val_accuracy: 0.6866 - val_loss: 0.9343
+  MLP      0. Sin balanceo            F1m=0.586 RecLOW=0.260 RecCRIT=0.407 n=49625
+  RegLog   1. Ponderacion de clases   F1m=0.579 RecLOW=0.617 RecCRIT=0.659 n=49625
+Epoch 1/20
+194/194 - 6s - 32ms/step - accuracy: 0.4008 - loss: 1.2154 - val_accuracy: 0.2900 - val_loss: 1.2562
+Epoch 2/20
+194/194 - 4s - 19ms/step - accuracy: 0.5340 - loss: 0.8788 - val_accuracy: 0.6124 - val_loss: 0.9707
+Epoch 3/20
+194/194 - 3s - 17ms/step - accuracy: 0.6115 - loss: 0.7344 - val_accuracy: 0.6447 - val_loss: 0.7965
+Epoch 4/20
+194/194 - 4s - 22ms/step - accuracy: 0.6636 - loss: 0.6242 - val_accuracy: 0.6494 - val_loss: 0.7801
+Epoch 5/20
+194/194 - 5s - 27ms/step - accuracy: 0.7055 - loss: 0.5420 - val_accuracy: 0.6626 - val_loss: 0.8002
+Epoch 6/20
+194/194 - 5s - 28ms/step - accuracy: 0.7401 - loss: 0.4770 - val_accuracy: 0.6629 - val_loss: 0.8456
+Epoch 7/20
+194/194 - 3s - 17ms/step - accuracy: 0.7730 - loss: 0.4108 - val_accuracy: 0.6610 - val_loss: 0.9065

@@ -1,0 +1,31 @@
+,0
+txt:unauthenticated,-0.00334
+cwe__cwe_CWE-287,-0.00284
+cwe__cwe_CWE-306,-0.00214
+num__mes,-0.00179
+txt:148,-0.00175
+cwe__cwe_CWE-400,-0.00151
+fuente__fuente_security@mozilla.org,-0.0015
+fuente__fuente_cna@vuldb.com,-0.00146
+txt:unauthenticated attacker,-0.00133
+fuente__fuente_secure@microsoft.com,-0.0011
+txt:cluster,-0.00103
+txt:log in,-0.001
+num__dia_sem,-0.00094
+txt:code,-0.00092
+fuente__fuente_security-advisories@github.com,-0.00092
+txt:files,0.0008
+txt:totolink,0.00081
+txt:command execution,0.00085
+txt:post,0.00085
+txt:to gain,0.00086
+num__largo_desc,0.00088
+txt:overflow,0.00093
+txt:server,0.00097
+txt:buffer,0.00097
+txt:unauthenticated sql,0.00098
+txt:159,0.00098
+txt:sourcecodester,0.00106
+fuente__fuente_infrequent_sklearn,0.00165
+fuente__fuente_disclosure@vulncheck.com,0.00185
+txt:edge,0.00243

@@ -1,0 +1,15 @@
+,dtype,unicos,pct_nulos
+cve_id,str,85687,0.0
+published_date,str,85687,0.0
+last_modified_date,str,49577,0.0
+vuln_status,str,7,0.0
+source_identifier,str,394,0.0
+cwe_id,str,594,7.59
+reference_count,int64,90,0.0
+base_score,float64,82,12.43
+exploitability_score,float64,26,12.43
+impact_score,float64,16,12.43
+base_severity,str,5,12.43
+attack_vector,str,4,12.43
+user_interaction,str,2,12.43
+description,str,80405,0.0

@@ -1,0 +1,142 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796749066.201591    1548 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796749068.323244    1548 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+== 1. Particion ==
+               entrenamiento  validacion  prueba
+base_severity                                   
+LOW                     2243         480     481
+MEDIUM                 20877        4474    4474
+HIGH                   20809        4459    4459
+CRITICAL                5696        1221    1220
+TOTAL                  49625       10634   10634
+Dimension TF-IDF + tabular: (49625, 20074)
+Pesos de clase (balanced): [5.53 0.59 0.6  2.18]
+== 5. Balanceo ==
+  (ya calculada) 0. Sin balanceo
+  (ya calculada) 1. Ponderacion de clases
+  RegLog   2. SMOTE                   F1m=0.547 RecLOW=0.600 RecCRIT=0.663 n=83508
+Epoch 1/20
+327/327 - 14s - 42ms/step - accuracy: 0.6182 - loss: 0.9125 - val_accuracy: 0.5819 - val_loss: 0.9867
+Epoch 2/20
+327/327 - 17s - 51ms/step - accuracy: 0.7739 - loss: 0.5524 - val_accuracy: 0.6523 - val_loss: 0.8118
+Epoch 3/20
+327/327 - 10s - 32ms/step - accuracy: 0.8279 - loss: 0.4219 - val_accuracy: 0.6679 - val_loss: 0.8802
+Epoch 4/20
+327/327 - 10s - 32ms/step - accuracy: 0.8609 - loss: 0.3447 - val_accuracy: 0.6779 - val_loss: 0.9240
+Epoch 5/20
+327/327 - 20s - 60ms/step - accuracy: 0.8846 - loss: 0.2897 - val_accuracy: 0.6756 - val_loss: 0.9723
+  MLP      2. SMOTE                   F1m=0.592 RecLOW=0.471 RecCRIT=0.667 n=83508
+  RegLog   3. Submuestreo aleatorio   F1m=0.475 RecLOW=0.717 RecCRIT=0.686 n=8972
+Epoch 1/20
+36/36 - 5s - 147ms/step - accuracy: 0.3902 - loss: 1.5024 - val_accuracy: 0.1149 - val_loss: 1.3943
+Epoch 2/20
+36/36 - 2s - 61ms/step - accuracy: 0.5382 - loss: 1.0804 - val_accuracy: 0.1148 - val_loss: 1.3726
+Epoch 3/20
+36/36 - 2s - 58ms/step - accuracy: 0.6160 - loss: 0.9101 - val_accuracy: 0.1170 - val_loss: 1.3531
+Epoch 4/20
+36/36 - 1s - 40ms/step - accuracy: 0.6845 - loss: 0.7744 - val_accuracy: 0.1335 - val_loss: 1.3543
+Epoch 5/20
+36/36 - 2s - 57ms/step - accuracy: 0.7419 - loss: 0.6420 - val_accuracy: 0.2046 - val_loss: 1.3272
+Epoch 6/20
+36/36 - 2s - 46ms/step - accuracy: 0.7879 - loss: 0.5463 - val_accuracy: 0.3058 - val_loss: 1.2341
+Epoch 7/20
+36/36 - 2s - 44ms/step - accuracy: 0.8391 - loss: 0.4370 - val_accuracy: 0.3779 - val_loss: 1.2230
+Epoch 8/20
+36/36 - 2s - 43ms/step - accuracy: 0.8660 - loss: 0.3698 - val_accuracy: 0.4600 - val_loss: 1.1323
+Epoch 9/20
+36/36 - 2s - 57ms/step - accuracy: 0.8831 - loss: 0.3228 - val_accuracy: 0.5124 - val_loss: 1.0518
+Epoch 10/20
+36/36 - 2s - 56ms/step - accuracy: 0.9064 - loss: 0.2589 - val_accuracy: 0.5530 - val_loss: 0.9830
+Epoch 11/20
+36/36 - 2s - 56ms/step - accuracy: 0.9253 - loss: 0.2160 - val_accuracy: 0.5423 - val_loss: 1.0180
+Epoch 12/20
+36/36 - 2s - 57ms/step - accuracy: 0.9280 - loss: 0.2105 - val_accuracy: 0.5718 - val_loss: 1.0062
+Epoch 13/20
+36/36 - 2s - 47ms/step - accuracy: 0.9406 - loss: 0.1759 - val_accuracy: 0.5659 - val_loss: 1.0678
+  MLP      3. Submuestreo aleatorio   F1m=0.476 RecLOW=0.219 RecCRIT=0.659 n=8972
+== 6. Refinamiento MLP ==
+Epoch 1/20
+194/194 - 5s - 25ms/step - accuracy: 0.2533 - loss: 1.3837 - val_accuracy: 0.2778 - val_loss: 1.3833
+Epoch 2/20
+194/194 - 5s - 24ms/step - accuracy: 0.2885 - loss: 1.3766 - val_accuracy: 0.2894 - val_loss: 1.3784
+Epoch 3/20
+194/194 - 5s - 26ms/step - accuracy: 0.2951 - loss: 1.3693 - val_accuracy: 0.2933 - val_loss: 1.3733
+Epoch 4/20
+194/194 - 4s - 22ms/step - accuracy: 0.2995 - loss: 1.3612 - val_accuracy: 0.3005 - val_loss: 1.3677
+Epoch 5/20
+194/194 - 5s - 23ms/step - accuracy: 0.3078 - loss: 1.3520 - val_accuracy: 0.3103 - val_loss: 1.3613
+Epoch 6/20
+194/194 - 5s - 25ms/step - accuracy: 0.3173 - loss: 1.3415 - val_accuracy: 0.3232 - val_loss: 1.3539
+Epoch 7/20
+194/194 - 4s - 22ms/step - accuracy: 0.3260 - loss: 1.3297 - val_accuracy: 0.3313 - val_loss: 1.3458
+Epoch 8/20
+194/194 - 5s - 25ms/step - accuracy: 0.3323 - loss: 1.3167 - val_accuracy: 0.3382 - val_loss: 1.3366
+Epoch 9/20
+194/194 - 5s - 27ms/step - accuracy: 0.3361 - loss: 1.3026 - val_accuracy: 0.3433 - val_loss: 1.3269
+Epoch 10/20
+194/194 - 5s - 27ms/step - accuracy: 0.3400 - loss: 1.2879 - val_accuracy: 0.3457 - val_loss: 1.3165
+Epoch 11/20
+194/194 - 4s - 22ms/step - accuracy: 0.3433 - loss: 1.2730 - val_accuracy: 0.3491 - val_loss: 1.3057
+Epoch 12/20
+194/194 - 4s - 23ms/step - accuracy: 0.3460 - loss: 1.2580 - val_accuracy: 0.3508 - val_loss: 1.2944
+Epoch 13/20
+194/194 - 4s - 22ms/step - accuracy: 0.3488 - loss: 1.2428 - val_accuracy: 0.3537 - val_loss: 1.2827
+Epoch 14/20
+194/194 - 4s - 22ms/step - accuracy: 0.3519 - loss: 1.2274 - val_accuracy: 0.3588 - val_loss: 1.2710
+Epoch 15/20
+194/194 - 4s - 22ms/step - accuracy: 0.3565 - loss: 1.2118 - val_accuracy: 0.3649 - val_loss: 1.2591
+Epoch 16/20
+194/194 - 4s - 23ms/step - accuracy: 0.3649 - loss: 1.1961 - val_accuracy: 0.3743 - val_loss: 1.2474
+Epoch 17/20
+194/194 - 5s - 25ms/step - accuracy: 0.3726 - loss: 1.1805 - val_accuracy: 0.3801 - val_loss: 1.2363
+Epoch 18/20
+194/194 - 4s - 22ms/step - accuracy: 0.3790 - loss: 1.1653 - val_accuracy: 0.3834 - val_loss: 1.2256
+Epoch 19/20
+194/194 - 4s - 22ms/step - accuracy: 0.3844 - loss: 1.1507 - val_accuracy: 0.3904 - val_loss: 1.2154
+Epoch 20/20
+194/194 - 5s - 26ms/step - accuracy: 0.3892 - loss: 1.1368 - val_accuracy: 0.3938 - val_loss: 1.2059
+  It.1 Inicial: 2 capas 512-256, SGD lr=0.01, s F1m=0.367 lossV=1.206 brecha=0.069
+Epoch 1/20
+194/194 - 5s - 25ms/step - accuracy: 0.4569 - loss: 1.0587 - val_accuracy: 0.5658 - val_loss: 0.9376
+Epoch 2/20
+194/194 - 4s - 19ms/step - accuracy: 0.5931 - loss: 0.7748 - val_accuracy: 0.6030 - val_loss: 0.8700
+Epoch 3/20
+194/194 - 3s - 17ms/step - accuracy: 0.6639 - loss: 0.6339 - val_accuracy: 0.6349 - val_loss: 0.8302
+Epoch 4/20
+194/194 - 5s - 26ms/step - accuracy: 0.7178 - loss: 0.5212 - val_accuracy: 0.6483 - val_loss: 0.8349
+Epoch 5/20
+194/194 - 5s - 27ms/step - accuracy: 0.7630 - loss: 0.4370 - val_accuracy: 0.6652 - val_loss: 0.8481
+Epoch 6/20
+194/194 - 3s - 16ms/step - accuracy: 0.7983 - loss: 0.3756 - val_accuracy: 0.6681 - val_loss: 0.8952
+  It.2 3 capas 256-128-64 + Dropout, Adam lr=0. F1m=0.576 lossV=0.830 brecha=0.196
+Epoch 1/20
+194/194 - 7s - 35ms/step - accuracy: 0.4008 - loss: 1.2154 - val_accuracy: 0.2900 - val_loss: 1.2562 - learning_rate: 0.0010
+Epoch 2/20
+194/194 - 4s - 21ms/step - accuracy: 0.5340 - loss: 0.8788 - val_accuracy: 0.6124 - val_loss: 0.9707 - learning_rate: 0.0010
+Epoch 3/20
+194/194 - 5s - 23ms/step - accuracy: 0.6115 - loss: 0.7344 - val_accuracy: 0.6447 - val_loss: 0.7965 - learning_rate: 0.0010
+Epoch 4/20
+194/194 - 4s - 19ms/step - accuracy: 0.6636 - loss: 0.6242 - val_accuracy: 0.6494 - val_loss: 0.7801 - learning_rate: 0.0010
+Epoch 5/20
+194/194 - 5s - 25ms/step - accuracy: 0.7055 - loss: 0.5420 - val_accuracy: 0.6626 - val_loss: 0.8002 - learning_rate: 0.0010
+Epoch 6/20
+194/194 - 5s - 25ms/step - accuracy: 0.7592 - loss: 0.4396 - val_accuracy: 0.6729 - val_loss: 0.8188 - learning_rate: 5.0000e-04
+Epoch 7/20
+194/194 - 5s - 26ms/step - accuracy: 0.7959 - loss: 0.3640 - val_accuracy: 0.6755 - val_loss: 0.8373 - learning_rate: 2.5000e-04
+  It.3 + BatchNorm + AdamW + ReduceLROnPlateau  F1m=0.594 lossV=0.780 brecha=0.156
+Epoch 1/20
+194/194 - 10s - 52ms/step - accuracy: 0.4159 - loss: 1.1888 - val_accuracy: 0.5009 - val_loss: 1.1204 - learning_rate: 0.0010
+Epoch 2/20
+194/194 - 7s - 37ms/step - accuracy: 0.5552 - loss: 0.8458 - val_accuracy: 0.6001 - val_loss: 0.8978 - learning_rate: 0.0010
+Epoch 3/20
+194/194 - 7s - 35ms/step - accuracy: 0.6319 - loss: 0.6905 - val_accuracy: 0.6720 - val_loss: 0.7621 - learning_rate: 0.0010
+Epoch 4/20
+194/194 - 7s - 36ms/step - accuracy: 0.6877 - loss: 0.5841 - val_accuracy: 0.6702 - val_loss: 0.7627 - learning_rate: 0.0010
+Epoch 5/20
+194/194 - 7s - 34ms/step - accuracy: 0.7467 - loss: 0.4599 - val_accuracy: 0.6820 - val_loss: 0.7923 - learning_rate: 5.0000e-04
+Epoch 6/20
+194/194 - 11s - 55ms/step - accuracy: 0.7897 - loss: 0.3793 - val_accuracy: 0.6874 - val_loss: 0.8179 - learning_rate: 2.5000e-04
+  It.4 Mas ancha 512-256-128 + BN + AdamW + Red F1m=0.575 lossV=0.762 brecha=0.072
+Modelo final guardado: It.3 + BatchNorm + AdamW + ReduceLROnPlateau
+Entrenamiento completado.

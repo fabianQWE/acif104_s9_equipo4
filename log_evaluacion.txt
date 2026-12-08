@@ -1,0 +1,45 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796749513.688863    2512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796749515.220945    2512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Conjunto de prueba: 10634 CVE no vistos
+                                                     0                               1
+modelo                     MLP refinado (seleccionado)  Regresion Logistica (respaldo)
+accuracy                                         0.654                           0.634
+precision_macro                                  0.582                           0.549
+recall_macro                                     0.617                            0.63
+f1_macro                                         0.594                           0.573
+f1_ponderado                                     0.656                           0.642
+auc_ovr_macro                                     0.86                           0.856
+f1_prioridad_alta                                  0.8                             0.8
+recall_prioridad_alta                            0.797                           0.794
+precision_prioridad_alta                         0.804                           0.805
+errores_no_adyacentes_pct                        3.959                           4.965
+ms_por_cve                                       0.058                           0.109
+          precision  recall  f1-score  support  auc_ovr  ap_pr
+LOW           0.451   0.468     0.459    481.0    0.888  0.428
+MEDIUM        0.714   0.720     0.717   4474.0    0.845  0.800
+HIGH          0.696   0.601     0.645   4459.0    0.807  0.769
+CRITICAL      0.469   0.681     0.555   1220.0    0.902  0.613
+Calculando SHAP...
+/usr/local/lib/python3.13/site-packages/keras/src/models/functional.py:293: UserWarning: The structure of `inputs` doesn't match the expected structure.
+Expected: tfidf_tabular
+Received: inputs=['Tensor(shape=(400, 5074))']
+  warnings.warn(msg)
+/usr/local/lib/python3.13/site-packages/keras/src/models/functional.py:293: UserWarning: The structure of `inputs` doesn't match the expected structure.
+Expected: tfidf_tabular
+Received: inputs=['Tensor(shape=(50, 5074))']
+  warnings.warn(msg)
+/home/claude/acif104_s9_equipo4/scripts/evaluar_modelos.py:127: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  imp["total"] = imp.sum(1)
+A_critico_acertado CVE-2026-78989 CRITICAL -> CRITICAL | txt:code outside=+0.131; txt:sandbox=+0.072; fuente__fuente_chrome-cve-admin@google.com=+0.059; txt:on windows=-0.058; txt:to potentially=+0.055; txt:arbitrary code=+0.046; txt:pot
+B_critico_no_detectado CVE-2026-80203 CRITICAL -> HIGH | fuente__fuente_disclosure@vulncheck.com=-0.060; txt:account=+0.031; txt:full=+0.030; txt:api=+0.029; txt:grav=-0.027; txt:sensitive user=-0.026; txt:authority=+0.026; txt:super=+0.
+C_low_acertado CVE-2026-60346 LOW -> LOW | txt:difficult=+0.047; num__log_refs=+0.039; txt:score availability=+0.035; txt:availability impacts=-0.034; fuente__fuente_secalert_us@oracle.com=+0.033; txt:to exploit=+0.030; txt
+CVE sin calificar (sin rechazados): 9327
+          n_predichos     pct
+LOW             263.0    2.82
+MEDIUM         2509.0   26.90
+HIGH           4857.0   52.07
+CRITICAL       1698.0   18.21
+TOTAL          9327.0  100.00
+Evaluacion completada.

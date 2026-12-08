@@ -1,0 +1,7 @@
+{
+  "etiquetados": 75039,
+  "sin_duplicados": 70893,
+  "train": 49625,
+  "val": 10634,
+  "test": 10634
+}

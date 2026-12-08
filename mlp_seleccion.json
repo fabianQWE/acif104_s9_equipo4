@@ -1,0 +1,4 @@
+{
+  "iteracion_seleccionada": "It.3 + BatchNorm + AdamW + ReduceLROnPlateau",
+  "f1_macro_val": 0.5935088461635873
+}
