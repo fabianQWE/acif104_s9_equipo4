@@ -1,0 +1,174 @@
+{
+    "fecha": "2026-12-08T23:02:20.979617+00:00",
+    "responsable": "Alvaro Vergara",
+    "arquitectura_cliente": "arm64",
+    "modelo": "MLP refinado",
+    "semilla": 42,
+    "monitor_inicial": {
+        "modelo_activo": "MLP refinado",
+        "total_predicciones": 2,
+        "latencia_media_ms": 209.99,
+        "latencia_p95_ms": 340.77,
+        "distribucion_predicha": {
+            "LOW": 0.0,
+            "MEDIUM": 0.0,
+            "HIGH": 0.0,
+            "CRITICAL": 1.0
+        },
+        "distribucion_referencia": {
+            "LOW": 0.046924957682903896,
+            "MEDIUM": 0.4242053789731051,
+            "HIGH": 0.362140304683092,
+            "CRITICAL": 0.166729358660899
+        },
+        "psi_clases": 8.29,
+        "psi_largo_descripcion": 7.1547,
+        "alerta_deriva": null
+    },
+    "prueba_individual": {
+        "consultas": 30,
+        "latencia_http": {
+            "promedio_ms": 39.485,
+            "mediana_ms": 37.342,
+            "minimo_ms": 36.071,
+            "maximo_ms": 91.211,
+            "p95_ms": 41.691
+        },
+        "latencia_api": {
+            "promedio_ms": 37.153,
+            "mediana_ms": 35.1,
+            "minimo_ms": 33.9,
+            "maximo_ms": 88.7,
+            "p95_ms": 39.4
+        },
+        "cumple_300_ms_todas": true,
+        "mediciones_api_ms": [
+            37.3,
+            35.2,
+            35.2,
+            35.0,
+            34.6,
+            34.7,
+            39.4,
+            36.8,
+            36.0,
+            35.8,
+            35.2,
+            35.8,
+            35.1,
+            34.6,
+            33.9,
+            35.1,
+            34.6,
+            34.0,
+            36.3,
+            35.1,
+            34.5,
+            34.8,
+            34.5,
+            34.3,
+            36.9,
+            88.7,
+            35.1,
+            35.6,
+            36.3,
+            34.2
+        ]
+    },
+    "pruebas_lotes": [
+        {
+            "cantidad_cve": 100,
+            "repeticiones": 3,
+            "latencia_http": {
+                "promedio_ms": 39.358,
+                "mediana_ms": 34.092,
+                "minimo_ms": 33.033,
+                "maximo_ms": 50.949,
+                "p95_ms": 50.949
+            },
+            "latencia_api": {
+                "promedio_ms": 34.233,
+                "mediana_ms": 29.3,
+                "minimo_ms": 28.3,
+                "maximo_ms": 45.1,
+                "p95_ms": 45.1
+            },
+            "ms_por_cve": 0.3423,
+            "mediciones_api_ms": [
+                45.1,
+                28.3,
+                29.3
+            ]
+        },
+        {
+            "cantidad_cve": 1000,
+            "repeticiones": 3,
+            "latencia_http": {
+                "promedio_ms": 131.772,
+                "mediana_ms": 120.309,
+                "minimo_ms": 117.964,
+                "maximo_ms": 157.041,
+                "p95_ms": 157.041
+            },
+            "latencia_api": {
+                "promedio_ms": 103.3,
+                "mediana_ms": 92.3,
+                "minimo_ms": 89.5,
+                "maximo_ms": 128.1,
+                "p95_ms": 128.1
+            },
+            "ms_por_cve": 0.1033,
+            "mediciones_api_ms": [
+                128.1,
+                89.5,
+                92.3
+            ]
+        },
+        {
+            "cantidad_cve": 5000,
+            "repeticiones": 3,
+            "latencia_http": {
+                "promedio_ms": 532.994,
+                "mediana_ms": 525.724,
+                "minimo_ms": 506.884,
+                "maximo_ms": 566.375,
+                "p95_ms": 566.375
+            },
+            "latencia_api": {
+                "promedio_ms": 402.767,
+                "mediana_ms": 395.8,
+                "minimo_ms": 376.2,
+                "maximo_ms": 436.3,
+                "p95_ms": 436.3
+            },
+            "ms_por_cve": 0.0806,
+            "mediciones_api_ms": [
+                436.3,
+                376.2,
+                395.8
+            ],
+            "cumple_10_segundos_todos": true
+        }
+    ],
+    "monitor_final": {
+        "modelo_activo": "MLP refinado",
+        "total_predicciones": 18335,
+        "latencia_media_ms": 0.18,
+        "latencia_p95_ms": 0.13,
+        "distribucion_predicha": {
+            "LOW": 0.0271,
+            "MEDIUM": 0.278,
+            "HIGH": 0.5084,
+            "CRITICAL": 0.1866
+        },
+        "distribucion_referencia": {
+            "LOW": 0.046924957682903896,
+            "MEDIUM": 0.4242053789731051,
+            "HIGH": 0.362140304683092,
+            "CRITICAL": 0.166729358660899
+        },
+        "psi_clases": 0.1246,
+        "psi_largo_descripcion": 0.2885,
+        "alerta_deriva": true
+    }
+}

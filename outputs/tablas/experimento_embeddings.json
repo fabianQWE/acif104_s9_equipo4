@@ -1,0 +1,80 @@
+{
+    "fecha": "2026-12-08T23:20:37.545188+00:00",
+    "responsable": "Alvaro Vergara",
+    "modelo_preentrenado": "ehsanaghaei/SecureBERT",
+    "revision": "3a47918dd874e5c769efd152b51c5756a953fb67",
+    "encoder_congelado": true,
+    "sha256_dataset": "ebba10972296495c6a619be8eaba2508787015da39ba256d18491f367629b3d7",
+    "semilla": 42,
+    "max_tokens": 128,
+    "batch_size": 32,
+    "dimension_embeddings": 768,
+    "versiones": {
+        "torch": "2.7.1+cpu",
+        "transformers": "4.53.3",
+        "scikit_learn": "1.7.2"
+    },
+    "registros": {
+        "entrenamiento": 2000,
+        "validacion": 500,
+        "prueba": 500
+    },
+    "tiempos_segundos": {
+        "tfidf_y_entrenamiento": 4.151785794000006,
+        "extraccion_embeddings": 152.710126488,
+        "entrenamiento_clasificador": 3.497898835000001
+    },
+    "resultados": [
+        {
+            "modelo": "TF-IDF",
+            "conjunto": "validacion",
+            "accuracy": 0.5,
+            "precision_macro": 0.3930676101252718,
+            "recall_macro": 0.3926185027786859,
+            "f1_macro": 0.3921547941092441,
+            "auc_ovr_macro": 0.6954764419742718,
+            "recall_critical": 0.2894736842105263,
+            "f1_prioridad_alta": 0.7563025210084033
+        },
+        {
+            "modelo": "TF-IDF",
+            "conjunto": "prueba",
+            "accuracy": 0.494,
+            "precision_macro": 0.36709173042537513,
+            "recall_macro": 0.36972224403780196,
+            "f1_macro": 0.3672139726663402,
+            "auc_ovr_macro": 0.6993883570057966,
+            "recall_critical": 0.27450980392156865,
+            "f1_prioridad_alta": 0.6893939393939394
+        },
+        {
+            "modelo": "SecureBERT",
+            "conjunto": "validacion",
+            "accuracy": 0.354,
+            "precision_macro": 0.3386501045190048,
+            "recall_macro": 0.3668739784243217,
+            "f1_macro": 0.3068867294705296,
+            "auc_ovr_macro": 0.6585429179832099,
+            "recall_critical": 0.35526315789473684,
+            "f1_prioridad_alta": 0.7287853577371048
+        },
+        {
+            "modelo": "SecureBERT",
+            "conjunto": "prueba",
+            "accuracy": 0.402,
+            "precision_macro": 0.3809957743781273,
+            "recall_macro": 0.4337710411267311,
+            "f1_macro": 0.3514133047135636,
+            "auc_ovr_macro": 0.6803180872093343,
+            "recall_critical": 0.43137254901960786,
+            "f1_prioridad_alta": 0.6853932584269663
+        }
+    ],
+    "limitaciones": [
+        "Experimento piloto sobre una muestra de 3000 CVE.",
+        "Ambos modelos utilizan solamente la descripcion.",
+        "SecureBERT permanece congelado, sin fine-tuning.",
+        "Las descripciones se truncan a 128 tokens en SecureBERT.",
+        "Dataset estatico con posibles atajos CVSS en el texto."
+    ]
+}

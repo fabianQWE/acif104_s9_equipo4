@@ -1,0 +1,66 @@
+# Orquestacion de servicios ACIF104 - Equipo 4
+# Responsable: Alvaro Vergara
+
+services:
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: acif104-equipo4:latest
+    container_name: acif104-backend
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - acif104-network
+
+  # Frontend Streamlit
+  frontend:
+    image: acif104-equipo4:latest
+    container_name: acif104-frontend
+
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - app/frontend/app.pydocker compose config
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      CVE_API_URL: http://backend:8000
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    networks:
+      - acif104-network
+
+# Red interna del sistema
+networks:
+  acif104-network:
+    driver: bridge
