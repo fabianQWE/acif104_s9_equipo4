@@ -1,0 +1,157 @@
+{
+    "fecha": "2026-12-25T16:40:34.139404+00:00",
+    "semilla": 42,
+    "sha256_dataset": "ebba10972296495c6a619be8eaba2508787015da39ba256d18491f367629b3d7",
+    "particiones": {
+        "entrenamiento": 35058,
+        "validacion": 9763,
+        "prueba": 26072
+    },
+    "menciones_cvss_detectadas": {
+        "entrenamiento": 1344,
+        "validacion": 708,
+        "prueba": 1441
+    },
+    "resultados": [
+        {
+            "escenario": "A_base_temporal",
+            "descripcion": "MLP temporal con calendario y texto original",
+            "incluir_calendario": true,
+            "enmascarar_cvss": false,
+            "variables_entrada": 5074,
+            "parametros": 1342404,
+            "epocas": 7,
+            "mejor_epoca": 4,
+            "tiempo_entrenamiento_s": 73.746,
+            "validacion": {
+                "accuracy": 0.5929529857625729,
+                "precision_macro": 0.5954928131270464,
+                "recall_macro": 0.47851811892334084,
+                "f1_macro": 0.4942962911838379,
+                "auc_ovr_macro": 0.7951364578686982,
+                "recall_low": 0.1487603305785124,
+                "recall_critical": 0.4906166219839142,
+                "f1_prioridad_alta": 0.7851814174296372,
+                "critical_en_prioridad_alta": 0.8726541554959786,
+                "errores_no_adyacentes_pct": 4.374
+            },
+            "prueba": {
+                "accuracy": 0.5829242098803314,
+                "precision_macro": 0.5769654373577104,
+                "recall_macro": 0.47515014824053453,
+                "f1_macro": 0.47632404982667376,
+                "auc_ovr_macro": 0.7845767273430821,
+                "recall_low": 0.15030674846625766,
+                "recall_critical": 0.518058690744921,
+                "f1_prioridad_alta": 0.7479476833171003,
+                "critical_en_prioridad_alta": 0.881489841986456,
+                "errores_no_adyacentes_pct": 5.239
+            }
+        },
+        {
+            "escenario": "B_sin_calendario",
+            "descripcion": "MLP temporal sin variables mes ni dia_sem",
+            "incluir_calendario": false,
+            "enmascarar_cvss": false,
+            "variables_entrada": 5072,
+            "parametros": 1341892,
+            "epocas": 7,
+            "mejor_epoca": 4,
+            "tiempo_entrenamiento_s": 57.609,
+            "validacion": {
+                "accuracy": 0.5762572979616921,
+                "precision_macro": 0.569915176182384,
+                "recall_macro": 0.45172923386034985,
+                "f1_macro": 0.46941375737680896,
+                "auc_ovr_macro": 0.77988925306015,
+                "recall_low": 0.12121212121212122,
+                "recall_critical": 0.44705093833780163,
+                "f1_prioridad_alta": 0.782622977744929,
+                "critical_en_prioridad_alta": 0.8941018766756033,
+                "errores_no_adyacentes_pct": 3.882
+            },
+            "prueba": {
+                "accuracy": 0.5800092052776925,
+                "precision_macro": 0.5787585964137418,
+                "recall_macro": 0.46170699929816833,
+                "f1_macro": 0.4705498436377069,
+                "auc_ovr_macro": 0.7792846666859924,
+                "recall_low": 0.14340490797546013,
+                "recall_critical": 0.4635063957863055,
+                "f1_prioridad_alta": 0.7465904839642213,
+                "critical_en_prioridad_alta": 0.9018058690744921,
+                "errores_no_adyacentes_pct": 4.38
+            }
+        },
+        {
+            "escenario": "C_sin_cvss_texto",
+            "descripcion": "MLP temporal con menciones CVSS enmascaradas en texto",
+            "incluir_calendario": true,
+            "enmascarar_cvss": true,
+            "variables_entrada": 5074,
+            "parametros": 1342404,
+            "epocas": 7,
+            "mejor_epoca": 4,
+            "tiempo_entrenamiento_s": 56.675,
+            "validacion": {
+                "accuracy": 0.5889583119942641,
+                "precision_macro": 0.5499681501512842,
+                "recall_macro": 0.4765141397202224,
+                "f1_macro": 0.48767536685669977,
+                "auc_ovr_macro": 0.7971220724704571,
+                "recall_low": 0.14049586776859505,
+                "recall_critical": 0.5060321715817694,
+                "f1_prioridad_alta": 0.7823054019566142,
+                "critical_en_prioridad_alta": 0.886058981233244,
+                "errores_no_adyacentes_pct": 4.374
+            },
+            "prueba": {
+                "accuracy": 0.5757134090211722,
+                "precision_macro": 0.5433132306678277,
+                "recall_macro": 0.4774741415712005,
+                "f1_macro": 0.47228785669156786,
+                "auc_ovr_macro": 0.7817927667397557,
+                "recall_low": 0.1633435582822086,
+                "recall_critical": 0.5376222723852521,
+                "f1_prioridad_alta": 0.7509092798503585,
+                "critical_en_prioridad_alta": 0.890895410082769,
+                "errores_no_adyacentes_pct": 6.191
+            }
+        },
+        {
+            "escenario": "D_sin_atajos",
+            "descripcion": "MLP temporal sin calendario y con CVSS enmascarado",
+            "incluir_calendario": false,
+            "enmascarar_cvss": true,
+            "variables_entrada": 5072,
+            "parametros": 1341892,
+            "epocas": 7,
+            "mejor_epoca": 4,
+            "tiempo_entrenamiento_s": 54.319,
+            "validacion": {
+                "accuracy": 0.5990986377138174,
+                "precision_macro": 0.6144469344528004,
+                "recall_macro": 0.4790267394766411,
+                "f1_macro": 0.4968954643203183,
+                "auc_ovr_macro": 0.7940665487483087,
+                "recall_low": 0.14049586776859505,
+                "recall_critical": 0.5020107238605898,
+                "f1_prioridad_alta": 0.7963236500902675,
+                "critical_en_prioridad_alta": 0.8987935656836461,
+                "errores_no_adyacentes_pct": 3.995
+            },
+            "prueba": {
+                "accuracy": 0.5935102792267567,
+                "precision_macro": 0.5877665655916346,
+                "recall_macro": 0.47333441482049865,
+                "f1_macro": 0.4793593512563231,
+                "auc_ovr_macro": 0.7852699750201602,
+                "recall_low": 0.1388036809815951,
+                "recall_critical": 0.48833709556057187,
+                "f1_prioridad_alta": 0.7566311184030626,
+                "critical_en_prioridad_alta": 0.8931527464258842,
+                "errores_no_adyacentes_pct": 4.58
+            }
+        }
+    ]
+}
