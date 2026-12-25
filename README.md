@@ -823,6 +823,25 @@ Las siguientes actividades fueron desarrolladas y ejecutadas por Álvaro Vergara
 
 Estas implementaciones complementan el desarrollo original del equipo, aportando reproducibilidad, portabilidad, confiabilidad, escalabilidad y mecanismos adicionales de evaluación de la capacidad de generalización.
 
+## Cierre de Fase 4 (Semana 12): Ablación de Atajos, Seguridad/Respaldo y Despliegue
+
+Como consolidación final del proyecto para la Evaluación Sumativa 3, se incorporaron las siguientes mejoras y verificaciones sobre el repositorio:
+
+### 1. Corrección de despliegue en Docker Compose
+Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó la configuración completa mediante `docker compose config`.
+
+### 2. Pruebas automatizadas de seguridad (RNF-04) y conmutación a respaldo (RNF-05)
+El script `tests/test_seguridad_respaldo.py` levanta instancias HTTP locales temporales del backend y verifica **10/10 pruebas aprobadas** (23/23 sumando `tests/test_backend.py`):
+- Autenticación con `CVE_API_TOKEN` / cabecera `X-API-Key` (rechazo HTTP 401 sin token o con token inválido y aceptación HTTP 200 con token válido en `/predecir` y `/predecir_lote`).
+- Sanitización de caracteres de control no imprimibles en `description`.
+- Conmutación automática a `Regresion Logistica` con explicación lineal ante indisponibilidad del modelo MLP/Keras.
+
+Evidencia: [`outputs/tablas/seguridad_respaldo_api.json`](outputs/tablas/seguridad_respaldo_api.json)
+
+```bash
+python tests/test_seguridad_respaldo.py
+```
+
 ## Limitaciones y Trabajo Futuro
 
 A pesar de las mejoras implementadas, se identifican las siguientes oportunidades de desarrollo:
