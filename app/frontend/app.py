@@ -56,24 +56,65 @@ with tab1:
 with tab2:
     archivo = st.file_uploader("CSV con CVE sin calificar", type="csv")
     if archivo is not None:
-        df = pd.read_csv(archivo)
-        faltan = [c for c in ["description"] if c not in df.columns]
-        if faltan:
-            st.error("El CSV debe tener al menos la columna 'description'.")
-        else:
-            df = df[[c for c in COLUMNAS if c in df.columns]].head(5000)
-            if "reference_count" not in df.columns:
-                df["reference_count"] = 0
-            df["reference_count"] = df["reference_count"].fillna(0).astype(int)
-            registros = df.astype(object).where(df.notna(), None).to_dict("records")
-            r = requests.post(f"{API}/predecir_lote", headers=CABECERAS, json={"cves": registros}, timeout=120)
-            if r.ok:
-                res = pd.DataFrame(r.json()["resultados"])
-                st.success(f"{len(res)} CVE procesados en {r.json()['latencia_total_ms']} ms")
-                st.dataframe(res, hide_index=True)
-                st.download_button("Descargar cola priorizada", res.to_csv(index=False), "cola_priorizada.csv")
+        try:
+            df = pd.read_csv(archivo)
+            faltan = [c for c in ["description"] if c not in df.columns]
+
+            if faltan:
+                st.error("El CSV debe tener al menos la columna 'description'.")
+            elif df.empty:
+                st.error("El CSV no contiene registros para procesar.")
             else:
-                st.error(r.text)
+                df = df[[c for c in COLUMNAS if c in df.columns]].copy()
+                if "reference_count" not in df.columns:
+                    df["reference_count"] = 0
+                df["reference_count"] = df["reference_count"].fillna(0).astype(int)
+
+                registros = df.astype(object).where(df.notna(), None).to_dict("records")
+                resultados = []
+                latencia_total = 0
+                tamano_lote = 5000
+
+                with st.spinner("Procesando CVE por lotes..."):
+                    for inicio in range(0, len(registros), tamano_lote):
+                        lote = registros[inicio:inicio + tamano_lote]
+                        r = requests.post(
+                            f"{API}/predecir_lote",
+                            headers=CABECERAS,
+                            json={"cves": lote},
+                            timeout=120
+                        )
+                        if not r.ok:
+                            raise ValueError(
+                                f"Error en el lote {inicio // tamano_lote + 1}: "
+                                f"{r.status_code} - {r.text}"
+                            )
+
+                        respuesta = r.json()
+                        if len(respuesta["resultados"]) != len(lote):
+                            raise ValueError("El backend devolvió un lote incompleto.")
+
+                        resultados.extend(respuesta["resultados"])
+                        latencia_total += respuesta["latencia_total_ms"]
+
+                res = pd.DataFrame(resultados)
+                res = res.sort_values(
+                    "riesgo_esperado", ascending=False, kind="stable"
+                ).reset_index(drop=True)
+
+                st.success(
+                    f"{len(res)} CVE procesados. "
+                    f"Latencia acumulada del backend: {latencia_total:.1f} ms"
+                )
+                st.dataframe(res, hide_index=True)
+                st.download_button(
+                    "Descargar cola priorizada",
+                    res.to_csv(index=False),
+                    "cola_priorizada.csv"
+                )
+
+        except Exception as e:
+            st.error(f"No se pudo completar el procesamiento del CSV: {e}")
 
 with tab3:
     if st.button("Actualizar"):
