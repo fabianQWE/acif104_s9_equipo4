@@ -222,7 +222,7 @@ Servicios disponibles:
 | `/predecir_lote` | POST | Hasta 5.000 CVE: cola ordenada por riesgo esperado |
 | `/monitor` | GET | Latencia media y p95, distribución predicha y deriva (PSI) |
 
-Para exigir un token en los endpoints de predicción, se puede definir la variable de entorno `CVE_API_TOKEN` antes de iniciar el backend. Los clientes deben enviarlo en la cabecera `X-API-Key`. Si se utiliza Streamlit, se debe definir el mismo valor de `CVE_API_TOKEN` en la terminal desde la que se inicia el frontend. La autenticación es opcional y los endpoints `/salud` y `/monitor` no requieren el token.
+Para exigir un token en los endpoints de predicción, se puede definir la variable de entorno `CVE_API_TOKEN` antes de iniciar el backend. Los clientes deben enviarlo en la cabecera `X-API-Key`. Si se utiliza Streamlit, se debe definir el mismo valor de `CVE_API_TOKEN` en la terminal desde la que se inicia el frontend. En la ejecución directa, la autenticación es opcional; en el despliegue integrado mediante Docker Compose, el token es obligatorio. Los endpoints `/salud` y `/monitor` no requieren el token.
 
 ### 5. Iniciar el Frontend Interactivo
 
@@ -244,7 +244,7 @@ Para probar la carga por lotes, utilizar:
 
 `data/ejemplo_lote_sin_calificar.csv`
 
-La API admite hasta 5.000 CVE por petición. La interfaz actual conserva las primeras 5.000 filas del CSV; si el archivo es mayor, debe dividirse previamente en lotes para no omitir registros.
+La API admite hasta 5.000 CVE por petición. El frontend divide automáticamente los archivos CSV de mayor tamaño en lotes de hasta 5.000 registros, consolida las respuestas y ordena el resultado completo por riesgo esperado antes de permitir su descarga. Si falla un lote o la respuesta está incompleta, se informa el error y no se genera un archivo parcial. Por ejemplo, 9.327 registros requieren dos peticiones (5.000 y 4.327). La latencia acumulada corresponde a la suma de los tiempos reportados por el backend, no al tiempo HTTP total.
 
 ## Despliegue mediante Docker
 
@@ -343,11 +343,31 @@ Monitoreo PSI
 
 Antes de ejecutar Docker Compose, detener cualquier contenedor o proceso que esté utilizando los puertos 8000 y 8501.
 
+Los dos servicios reciben el mismo token mediante la variable de entorno `CVE_API_TOKEN`. Docker Compose exige que esté definido y no vacío antes de iniciar los contenedores. La clave se genera localmente y no debe guardarse en el repositorio.
+
+**macOS o Linux:**
+
 ```bash
+export CVE_API_TOKEN="$(openssl rand -hex 32)"
+docker compose config --quiet
 docker compose up -d --build
 ```
 
-La configuración actual de `docker-compose.yml` no transmite `CVE_API_TOKEN` a los contenedores, por lo que el despliegue predeterminado no exige autenticación en los endpoints de predicción. Para activarla en Docker Compose es necesario configurar la misma variable de entorno en ambos servicios; no se deben incluir claves reales en el código ni publicarlas en GitHub.
+**Windows (PowerShell):**
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$rng.Dispose()
+$env:CVE_API_TOKEN = [BitConverter]::ToString($bytes).Replace("-", "").ToLowerInvariant()
+docker compose config --quiet
+docker compose up -d --build
+```
+
+Ejecutar las operaciones de Docker Compose y las pruebas del backend desde la misma terminal en la que se definió el token. Si se abre otra terminal, se debe disponer del mismo valor para las pruebas contra los contenedores en ejecución. No publicar ni compartir el valor real. El parámetro `--quiet` permite validar la configuración sin imprimir el token.
+
+El frontend envía el token al backend en la cabecera `X-API-Key`. Las peticiones a los endpoints de predicción sin token o con un valor incorrecto reciben HTTP 401. Los endpoints `/salud` y `/monitor` permanecen accesibles sin token en el despliegue local.
 
 ### Verificar los servicios
 
@@ -422,11 +442,13 @@ El procedimiento considera:
 
 ### Ejecutar las pruebas
 
-Con Docker Compose activo:
+Con Docker Compose activo y `CVE_API_TOKEN` definido en la misma terminal:
 
 ```bash
 python3 scripts/pruebas_rendimiento.py
 ```
+
+El script incorpora automáticamente el token disponible en la variable de entorno. Las métricas ya publicadas corresponden a las ejecuciones registradas y no se deben considerar resultados de una nueva prueba con autenticación hasta ejecutarla.
 
 El script utiliza la biblioteca estándar de Python y no requiere instalar dependencias adicionales en el computador.
 
@@ -493,7 +515,7 @@ El objetivo es verificar el comportamiento funcional del backend ante solicitude
 
 ### Ejecutar las pruebas
 
-Con Docker Compose activo:
+Con Docker Compose activo y `CVE_API_TOKEN` definido en la misma terminal:
 
 ```bash
 python3 tests/test_backend.py
@@ -843,7 +865,7 @@ Estas implementaciones complementan el desarrollo original del equipo, aportando
 Como consolidación final del proyecto para la Evaluación Sumativa 3, se incorporaron las siguientes mejoras y verificaciones sobre el repositorio:
 
 ### 1. Corrección de despliegue en Docker Compose
-Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó la configuración completa mediante `docker compose config`.
+Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó esa configuración mediante `docker compose config`. Posteriormente se incorporó la propagación obligatoria de `CVE_API_TOKEN` a los dos servicios y se adaptó el script de rendimiento para enviar el token. La configuración actualizada debe validarse con `docker compose config --quiet` y una prueba de despliegue.
 
 ### 2. Pruebas automatizadas de seguridad (RNF-04) y conmutación a respaldo (RNF-05)
 El script `tests/test_seguridad_respaldo.py` levanta instancias HTTP locales temporales del backend. El registro de la Fase 4 reporta **10/10 pruebas aprobadas**; junto con las 13/13 pruebas funcionales registradas en la Fase 3, se dispone de evidencia de 23 pruebas aprobadas en total, sin fallos ni errores reportados:
@@ -914,6 +936,10 @@ Este comando genera las tablas y el gráfico del estudio; no sustituye los artef
 - [Configuración, particiones, semilla y métricas detalladas en JSON](outputs/tablas/ablacion_atajos.json).
 - [Figura comparativa de los cuatro escenarios](outputs/figuras/fig16_ablacion_atajos.png).
 - [Script del experimento](scripts/ablacion_atajos.py).
+
+### 4. Procesamiento automático de archivos CSV en múltiples lotes
+
+En el frontend se eliminó el truncamiento silencioso de los archivos CSV a 5.000 filas. El sistema divide las entradas válidas en peticiones de hasta 5.000 CVE, consolida todas las respuestas y ordena el resultado completo por riesgo esperado. Se mantiene el límite de la API por petición. Un error o una respuesta incompleta impide la descarga de resultados parciales. Las pruebas de rendimiento ya publicadas corresponden al límite de 5.000 CVE por petición; se requiere ejecutar una prueba integrada con archivos superiores a ese tamaño para medir su rendimiento real.
 
 ## Limitaciones y Trabajo Futuro
 
