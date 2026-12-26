@@ -7,6 +7,7 @@ Responsable: Alvaro Vergara.
 import csv
 import json
 import math
+import os
 import random
 import time
 import statistics
@@ -31,10 +32,15 @@ def consultar(endpoint, datos=None):
     if datos is not None:
         contenido = json.dumps(datos).encode("utf-8")
 
+    cabeceras = {"Content-Type": "application/json"}
+    token = os.environ.get("CVE_API_TOKEN")
+    if token:
+        cabeceras["X-API-Key"] = token
+
     solicitud = Request(
         API + endpoint,
         data=contenido,
-        headers={"Content-Type": "application/json"}
+        headers=cabeceras
     )
 
     inicio = time.perf_counter()
