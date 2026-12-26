@@ -13,6 +13,7 @@ Repositorio oficial del proyecto de la asignatura **Aprendizaje de Máquinas (AC
 | Evaluación Sumativa 1 (Informe Fase 2, semana 6) | Dataset, validación de roles analíticos y primer prototipo. Disponible en el historial de commits. |
 | **Evaluación Sumativa 2 (Informe Fase 3, semana 9)** | Corrección de fuga directa de datos, comparación de técnicas, balanceo, refinamiento, SHAP y aplicación. |
 | **Mejoras complementarias de la Fase 3** | Contenedorización con Docker, despliegue integrado, pruebas de rendimiento y confiabilidad, validación temporal y experimentación con SecureBERT. |
+| **Evaluación Sumativa 3 (Informe Fase 4, semana 12)** | Consolidación del proyecto, ablación de posibles atajos no causales, pruebas de autenticación y respaldo, y corrección del despliegue mediante Docker Compose. |
 
 ## Descripción del Proyecto y Dataset
 
@@ -57,7 +58,7 @@ Estos resultados corresponden a la evaluación original mediante una partición 
 
 El MLP refinado se mantiene como modelo principal del sistema, mientras que la regresión logística constituye el modelo de respaldo.
 
-Los experimentos temporales y de embeddings descritos posteriormente son evaluaciones complementarias y no sustituyen estos resultados.
+Los experimentos temporales, de embeddings y de ablación descritos posteriormente son evaluaciones complementarias y no sustituyen estos resultados ni los artefactos del modelo principal desplegado.
 
 ## Estructura del Repositorio
 
@@ -75,6 +76,7 @@ scripts/
   pruebas_rendimiento.py            Pruebas de latencia y escalabilidad
   validacion_temporal.py            Evaluación cronológica del MLP
   embeddings.py                     Comparación de TF-IDF y SecureBERT
+  ablacion_atajos.py                Evaluación temporal de posibles atajos no causales (Fase 4)
 
 app/
   backend/
@@ -84,6 +86,7 @@ app/
 
 tests/
   test_backend.py                   Pruebas automatizadas de confiabilidad
+  test_seguridad_respaldo.py         Pruebas de autenticación, sanitización y respaldo (Fase 4)
 
 notebooks/
   resultados.ipynb                  Resumen de resultados experimentales
@@ -92,6 +95,7 @@ models/                             Modelos entrenados y preprocesadores
 
 outputs/
   figuras/                          Figuras del informe
+    fig16_ablacion_atajos.png        Comparación visual de los escenarios de ablación
   tablas/                           Tablas y métricas experimentales
     rendimiento_api.json           Evidencia de rendimiento
     confiabilidad_api.json          Evidencia de confiabilidad
@@ -105,6 +109,9 @@ outputs/
     confusion_embeddings_securebert.csv
     muestra_embeddings.csv          Registros del experimento piloto
     experimento_embeddings.json     Configuración y resultados
+    ablacion_atajos.csv              Métricas comparativas de ablación en prueba temporal
+    ablacion_atajos.json             Partición, semilla y resultados detallados de ablación
+    seguridad_respaldo_api.json      Evidencia de las 10 pruebas de seguridad y respaldo
   log_*.txt                         Registros de ejecución
 
 Dockerfile                          Contenedor del sistema
@@ -193,6 +200,8 @@ Cada tabla del informe corresponde a un archivo de `outputs/tablas/`:
 | Resultados en prueba | `test_global.csv`, `test_por_clase_mlp.csv`, `test_matriz_confusion.csv` |
 | SHAP global y local | `shap_global_top40.csv`, `shap_casos_locales.csv` |
 | CVE sin calificar | `inferencia_sin_calificar.csv` |
+| Ablación de posibles atajos (Fase 4) | `ablacion_atajos.csv`, `ablacion_atajos.json` |
+| Seguridad y respaldo (Fase 4) | `seguridad_respaldo_api.json` |
 
 ### 4. Iniciar el Backend (API REST y Monitoreo)
 
@@ -213,7 +222,7 @@ Servicios disponibles:
 | `/predecir_lote` | POST | Hasta 5.000 CVE: cola ordenada por riesgo esperado |
 | `/monitor` | GET | Latencia media y p95, distribución predicha y deriva (PSI) |
 
-Para exigir un token en los endpoints de predicción, se puede definir la variable de entorno `CVE_API_TOKEN` antes de iniciar el backend. Los clientes deben enviarlo en la cabecera `X-API-Key`.
+Para exigir un token en los endpoints de predicción, se puede definir la variable de entorno `CVE_API_TOKEN` antes de iniciar el backend. Los clientes deben enviarlo en la cabecera `X-API-Key`. Si se utiliza Streamlit, se debe definir el mismo valor de `CVE_API_TOKEN` en la terminal desde la que se inicia el frontend. La autenticación es opcional y los endpoints `/salud` y `/monitor` no requieren el token.
 
 ### 5. Iniciar el Frontend Interactivo
 
@@ -234,6 +243,8 @@ La aplicación dispone de tres pestañas:
 Para probar la carga por lotes, utilizar:
 
 `data/ejemplo_lote_sin_calificar.csv`
+
+La API admite hasta 5.000 CVE por petición. La interfaz actual conserva las primeras 5.000 filas del CSV; si el archivo es mayor, debe dividirse previamente en lotes para no omitir registros.
 
 ## Despliegue mediante Docker
 
@@ -335,6 +346,8 @@ Antes de ejecutar Docker Compose, detener cualquier contenedor o proceso que est
 ```bash
 docker compose up -d --build
 ```
+
+La configuración actual de `docker-compose.yml` no transmite `CVE_API_TOKEN` a los contenedores, por lo que el despliegue predeterminado no exige autenticación en los endpoints de predicción. Para activarla en Docker Compose es necesario configurar la misma variable de entorno en ambos servicios; no se deben incluir claves reales en el código ni publicarlas en GitHub.
 
 ### Verificar los servicios
 
@@ -802,6 +815,8 @@ Los resultados son comparables entre los dos enfoques de este experimento, pero 
 | Validación temporal | MLP refinado | 0,4430 | Partición cronológica |
 | Experimento piloto | TF-IDF + regresión logística | 0,3672 | Muestra temporal |
 | Experimento piloto | SecureBERT + regresión logística | 0,3514 | Muestra temporal |
+| Ablación (escenario A, control) | MLP con calendario y texto original | 0,4763 | Partición cronológica |
+| Ablación (escenario D) | MLP sin calendario y con menciones CVSS enmascaradas | 0,4794 | Partición cronológica |
 
 Los resultados deben interpretarse considerando las diferencias en los tamaños de muestra, las representaciones textuales, las arquitecturas y los protocolos experimentales.
 
@@ -831,16 +846,74 @@ Como consolidación final del proyecto para la Evaluación Sumativa 3, se incorp
 Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó la configuración completa mediante `docker compose config`.
 
 ### 2. Pruebas automatizadas de seguridad (RNF-04) y conmutación a respaldo (RNF-05)
-El script `tests/test_seguridad_respaldo.py` levanta instancias HTTP locales temporales del backend y verifica **10/10 pruebas aprobadas** (23/23 sumando `tests/test_backend.py`):
-- Autenticación con `CVE_API_TOKEN` / cabecera `X-API-Key` (rechazo HTTP 401 sin token o con token inválido y aceptación HTTP 200 con token válido en `/predecir` y `/predecir_lote`).
-- Sanitización de caracteres de control no imprimibles en `description`.
-- Conmutación automática a `Regresion Logistica` con explicación lineal ante indisponibilidad del modelo MLP/Keras.
+El script `tests/test_seguridad_respaldo.py` levanta instancias HTTP locales temporales del backend. El registro de la Fase 4 reporta **10/10 pruebas aprobadas**; junto con las 13/13 pruebas funcionales registradas en la Fase 3, se dispone de evidencia de 23 pruebas aprobadas en total, sin fallos ni errores reportados:
+- Autenticación con `CVE_API_TOKEN` / cabecera `X-API-Key`: rechazo HTTP 401 sin token y aceptación HTTP 200 con token válido en ambos endpoints de predicción; rechazo de token inválido verificado en `/predecir`.
+- Procesamiento de descripciones con caracteres de control no imprimibles, que el backend sanitiza antes de predecir.
+- Conmutación automática a regresión logística con explicación lineal si el MLP/Keras no puede cargarse al iniciar el backend. Esta prueba no evalúa la recuperación de errores que ocurran durante una predicción posterior al inicio.
 
-Evidencia: [`outputs/tablas/seguridad_respaldo_api.json`](outputs/tablas/seguridad_respaldo_api.json)
+Evidencia: [`outputs/tablas/seguridad_respaldo_api.json`](outputs/tablas/seguridad_respaldo_api.json) y [`outputs/tablas/confiabilidad_api.json`](outputs/tablas/confiabilidad_api.json).
 
 ```bash
 python tests/test_seguridad_respaldo.py
 ```
+
+### 3. Estudio de ablación de posibles atajos no causales
+
+El análisis SHAP evidenció la influencia de las variables de calendario y de expresiones textuales relacionadas con CVSS. Para examinar si estos atributos introducen dependencias que dificulten la generalización temporal, se evaluó experimentalmente su eliminación o enmascaramiento mediante el script `scripts/ablacion_atajos.py`.
+
+**Diseño experimental**
+
+Se utilizó el mismo criterio cronológico de la validación temporal, con eliminación de descripciones duplicadas y semilla 42. El vectorizador TF-IDF y los transformadores de variables tabulares se ajustaron exclusivamente sobre el conjunto de entrenamiento.
+
+| Conjunto | Período de 2026 | CVE etiquetados | Registros con menciones explícitas a CVSS |
+|---|---|---:|---:|
+| Entrenamiento | Enero a julio | 35.058 | 1.344 |
+| Validación | Agosto | 9.763 | 708 |
+| Prueba | Septiembre a noviembre | 26.072 | 1.441 |
+| Total | Enero a noviembre | 70.893 | 3.493 |
+
+Se compararon cuatro escenarios de MLP:
+
+- **A — Línea base:** conserva el calendario y el texto original.
+- **B — Sin calendario:** elimina las variables mes y día de la semana, manteniendo el texto original.
+- **C — CVSS enmascarado:** conserva el calendario y enmascara las menciones explícitas de puntajes y vectores CVSS detectadas en las descripciones.
+- **D — Ambas medidas:** elimina las variables de calendario y enmascara las menciones explícitas de CVSS.
+
+**Resultados en el conjunto de prueba temporal (26.072 registros)**
+
+| Escenario | Calendario | CVSS enmascarado | Accuracy | F1 macro | AUC OvR macro | Recall CRITICAL | CRITICAL en prioridad alta | Errores ≥ 2 niveles |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| A: línea base | Sí | No | 0,5829 | 0,4763 | 0,7846 | 0,5181 | 88,15 % | 5,24 % |
+| B: sin calendario | No | No | 0,5800 | 0,4705 | 0,7793 | 0,4635 | 90,18 % | 4,38 % |
+| C: CVSS enmascarado | Sí | Sí | 0,5757 | 0,4723 | 0,7818 | 0,5376 | 89,09 % | 6,19 % |
+| D: ambas medidas | No | Sí | 0,5935 | 0,4794 | 0,7853 | 0,4883 | 89,32 % | 4,58 % |
+
+![Comparación de escenarios de ablación](outputs/figuras/fig16_ablacion_atajos.png)
+
+**Análisis de resultados**
+
+El escenario D obtuvo el mayor F1 macro en prueba temporal (0,4794), frente a 0,4763 de la línea base de este experimento. También aumentó la exactitud de 58,29 % a 59,35 %, mejoró el F1 de prioridad alta de 0,7479 a 0,7566 y redujo los errores de dos o más niveles de severidad de 5,24 % a 4,58 %. El tiempo de entrenamiento registrado disminuyó de 73,746 s a 54,319 s.
+
+No obstante, el recall de la clase CRITICAL disminuyó de 51,81 % a 48,83 % (aproximadamente 2,98 puntos porcentuales), mientras que la proporción de CVE críticos clasificados como HIGH o CRITICAL aumentó de 88,15 % a 89,32 %. El escenario C obtuvo el mayor recall específico de CRITICAL (53,76 %), y el escenario B la mayor cobertura de CRITICAL en prioridad alta (90,18 %). Esto evidencia un compromiso entre la identificación exacta de vulnerabilidades críticas y el rendimiento general del clasificador.
+
+Los escenarios se comparan respecto de la línea base A del mismo experimento, no directamente respecto del F1 macro de 0,4430 obtenido en la validación temporal anterior. Los resultados son experimentales y requieren validación en otras ventanas temporales. El escenario D no reemplaza al MLP actualmente desplegado.
+
+**Reproducir el experimento**
+
+Desde la raíz del repositorio, con el entorno virtual activado, las dependencias instaladas y el dataset disponible, ejecutar:
+
+```bash
+python scripts/ablacion_atajos.py
+```
+
+Este comando genera las tablas y el gráfico del estudio; no sustituye los artefactos del modelo principal en `models/`.
+
+**Evidencia experimental**
+
+- [Resultados comparativos en CSV](outputs/tablas/ablacion_atajos.csv).
+- [Configuración, particiones, semilla y métricas detalladas en JSON](outputs/tablas/ablacion_atajos.json).
+- [Figura comparativa de los cuatro escenarios](outputs/figuras/fig16_ablacion_atajos.png).
+- [Script del experimento](scripts/ablacion_atajos.py).
 
 ## Limitaciones y Trabajo Futuro
 
@@ -848,11 +921,11 @@ A pesar de las mejoras implementadas, se identifican las siguientes oportunidade
 
 - Ampliar la evaluación temporal utilizando diferentes ventanas de entrenamiento y prueba.
 - Verificar la disponibilidad histórica de los metadatos utilizados como predictores.
-- Evaluar el efecto de eliminar posibles referencias explícitas a puntajes CVSS en las descripciones.
+- Extender el estudio de ablación de la Fase 4 a otras ventanas temporales y evaluar la incorporación al modelo desplegado del enmascaramiento de CVSS y la eliminación del calendario, considerando su efecto sobre el recall CRITICAL.
 - Implementar fine-tuning de SecureBERT sobre un conjunto de entrenamiento de mayor tamaño.
 - Optimizar los hiperparámetros del modelo.
 - Incorporar pruebas de concurrencia y carga sostenida.
-- Evaluar la recuperación ante fallos y activación del modelo de respaldo.
+- Ampliar las pruebas de recuperación ante fallos durante inferencia, ya que la conmutación al respaldo se verificó ante indisponibilidad de MLP/Keras al iniciar el backend.
 - Incorporar mecanismos de integración continua.
 - Fijar las versiones de las dependencias del entorno principal.
 - Desplegar el sistema en un entorno de producción con controles de seguridad adicionales.
