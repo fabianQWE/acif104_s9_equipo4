@@ -865,7 +865,7 @@ Estas implementaciones complementan el desarrollo original del equipo, aportando
 Como consolidación final del proyecto para la Evaluación Sumativa 3, se incorporaron las siguientes mejoras y verificaciones sobre el repositorio:
 
 ### 1. Corrección de despliegue en Docker Compose
-Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó esa configuración mediante `docker compose config`. Posteriormente se incorporó la propagación obligatoria de `CVE_API_TOKEN` a los dos servicios y se adaptó el script de rendimiento para enviar el token. La configuración actualizada debe validarse con `docker compose config --quiet` y una prueba de despliegue.
+Se corrigió el comando de inicio del servicio `frontend` en `docker-compose.yml` (`app/frontend/app.py`) y se validó esa configuración mediante `docker compose config`. Posteriormente se incorporó la propagación obligatoria de `CVE_API_TOKEN` a los dos servicios y se adaptó el script de rendimiento para enviar el token. La configuración actualizada fue validada el 25 de diciembre de 2026 mediante `docker compose config --quiet` y `docker compose up -d --build`, con ambos servicios en ejecución y el backend en estado healthy.
 
 ### 2. Pruebas automatizadas de seguridad (RNF-04) y conmutación a respaldo (RNF-05)
 El script `tests/test_seguridad_respaldo.py` levanta instancias HTTP locales temporales del backend. El registro de la Fase 4 reporta **10/10 pruebas aprobadas**; junto con las 13/13 pruebas funcionales registradas en la Fase 3, se dispone de evidencia de 23 pruebas aprobadas en total, sin fallos ni errores reportados:
@@ -939,7 +939,55 @@ Este comando genera las tablas y el gráfico del estudio; no sustituye los artef
 
 ### 4. Procesamiento automático de archivos CSV en múltiples lotes
 
-En el frontend se eliminó el truncamiento silencioso de los archivos CSV a 5.000 filas. El sistema divide las entradas válidas en peticiones de hasta 5.000 CVE, consolida todas las respuestas y ordena el resultado completo por riesgo esperado. Se mantiene el límite de la API por petición. Un error o una respuesta incompleta impide la descarga de resultados parciales. Las pruebas de rendimiento ya publicadas corresponden al límite de 5.000 CVE por petición; se requiere ejecutar una prueba integrada con archivos superiores a ese tamaño para medir su rendimiento real.
+En el frontend se eliminó el truncamiento silencioso de los archivos CSV a 5.000 filas. El sistema divide las entradas válidas en peticiones de hasta 5.000 CVE, consolida todas las respuestas y ordena el resultado completo por riesgo esperado. Se mantiene el límite de la API por petición. Un error o una respuesta incompleta impide la descarga de resultados parciales. Las pruebas de rendimiento ya publicadas corresponden al límite de 5.000 CVE por petición; posteriormente se verificó el procesamiento integrado de 9.327 CVE y la integridad del archivo exportado.
+
+
+### 5. Validación integrada final del sistema
+
+El 25 de diciembre de 2026 se validó el despliegue correspondiente
+al commit `16c52db` mediante Docker Desktop en arquitectura ARM64.
+
+| Comprobación | Resultado |
+|---|---|
+| Configuración Docker Compose | Correcta |
+| Backend FastAPI | Healthy |
+| Frontend Streamlit | En ejecución |
+| Modelo activo | MLP refinado |
+| Predicción individual con SHAP | CRITICAL |
+| Latencia individual observada | 474,7 ms |
+| Procesamiento masivo observado | 9.327 CVE |
+| Latencia acumulada del backend | 924,3 ms |
+| Registros de entrada | 9.327 |
+| Registros exportados | 9.327 |
+| Registros perdidos | 0 |
+| Registros adicionales | 0 |
+| Identificadores duplicados | 0 |
+| Orden descendente por riesgo esperado | Correcto |
+
+#### Distribución de severidad del CSV exportado
+
+| Severidad | Cantidad |
+|---|---:|
+| LOW | 262 |
+| MEDIUM | 2.518 |
+| HIGH | 4.847 |
+| CRITICAL | 1.700 |
+| **Total** | **9.327** |
+
+El 70,2 % de los registros exportados corresponde a severidad HIGH
+o CRITICAL. La comparación de los archivos de entrada y salida
+confirmó la coincidencia exacta de sus identificadores.
+
+La latencia acumulada de 924,3 ms corresponde al tiempo interno
+reportado por el backend, no al tiempo HTTP integral. La consulta
+individual observada superó el objetivo de 300 ms. Las mediciones
+históricas de rendimiento y las pruebas automatizadas de seguridad
+y respaldo se conservan como evidencia de ejecuciones anteriores.
+
+La captura del procesamiento y el CSV exportado constituyen
+evidencias distintas; no se afirma que correspondan a una misma
+ejecución. No se repitieron las suites automatizadas tras los
+últimos ajustes de integración.
 
 ## Limitaciones y Trabajo Futuro
 
