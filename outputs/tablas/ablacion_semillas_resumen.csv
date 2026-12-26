@@ -1,0 +1,4 @@
+escenario,f1_macro_mean,f1_macro_std,f1_macro_min,f1_macro_max,recall_critical_mean,recall_critical_std,recall_critical_min,recall_critical_max,f1_prioridad_alta_mean,f1_prioridad_alta_std,f1_prioridad_alta_min,f1_prioridad_alta_max,errores_no_adyacentes_pct_mean,errores_no_adyacentes_pct_std,errores_no_adyacentes_pct_min,errores_no_adyacentes_pct_max
+A_base_temporal,0.4554,0.024,0.4241,0.4853,0.3199,0.0551,0.281,0.415,0.7473,0.0027,0.7433,0.7504,3.6982,0.3432,3.26,4.146
+D_mascara_completa,0.4551,0.0273,0.4132,0.487,0.3022,0.0718,0.2472,0.4116,0.7435,0.0173,0.7128,0.7537,3.517,0.5382,2.88,4.265
+D_sin_atajos,0.4549,0.0294,0.4064,0.4798,0.3052,0.0967,0.2208,0.4503,0.7517,0.0074,0.7413,0.7622,3.4656,0.6158,2.8,4.353

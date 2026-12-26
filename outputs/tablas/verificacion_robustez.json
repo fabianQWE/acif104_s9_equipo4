@@ -1,0 +1,34 @@
+{
+  "mes_no_visto": {
+    "registros": 10634,
+    "fecha_original": {
+      "f1_macro": 0.594,
+      "recall_critical": 0.6811
+    },
+    "fecha_diciembre": {
+      "f1_macro": 0.5408,
+      "recall_critical": 0.6975
+    },
+    "predicciones_que_cambian_pct": 17.8
+  },
+  "limpieza_texto_api": {
+    "registros": 9327,
+    "predicciones_que_cambian": 252,
+    "sin_limpieza": {
+      "LOW": 263,
+      "MEDIUM": 2509,
+      "HIGH": 4857,
+      "CRITICAL": 1698
+    },
+    "con_limpieza_api": {
+      "LOW": 262,
+      "MEDIUM": 2518,
+      "HIGH": 4847,
+      "CRITICAL": 1700
+    }
+  },
+  "enmascarado_cvss": {
+    "textos_con_cvss": 3493,
+    "con_resto_de_puntaje": 3355
+  }
+}

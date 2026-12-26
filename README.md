@@ -77,6 +77,8 @@ scripts/
   validacion_temporal.py            Evaluación cronológica del MLP
   embeddings.py                     Comparación de TF-IDF y SecureBERT
   ablacion_atajos.py                Evaluación temporal de posibles atajos no causales (Fase 4)
+  ablacion_semillas.py              Repetición de la ablación con cinco semillas (Fase 4)
+  verificar_robustez.py             Mes no visto, limpieza de texto y enmascarado CVSS (Fase 4)
 
 app/
   backend/
@@ -111,6 +113,9 @@ outputs/
     experimento_embeddings.json     Configuración y resultados
     ablacion_atajos.csv              Métricas comparativas de ablación en prueba temporal
     ablacion_atajos.json             Partición, semilla y resultados detallados de ablación
+    ablacion_semillas.csv            Ablación repetida con cinco semillas
+    ablacion_semillas_resumen.csv    Media, desviación, mínimo y máximo por escenario
+    verificacion_robustez.json       Resultados de las verificaciones de robustez
     seguridad_respaldo_api.json      Evidencia de las 10 pruebas de seguridad y respaldo
   log_*.txt                         Registros de ejecución
 
@@ -200,7 +205,8 @@ Cada tabla del informe corresponde a un archivo de `outputs/tablas/`:
 | Resultados en prueba | `test_global.csv`, `test_por_clase_mlp.csv`, `test_matriz_confusion.csv` |
 | SHAP global y local | `shap_global_top40.csv`, `shap_casos_locales.csv` |
 | CVE sin calificar | `inferencia_sin_calificar.csv` |
-| Ablación de posibles atajos (Fase 4) | `ablacion_atajos.csv`, `ablacion_atajos.json` |
+| Ablación de posibles atajos (Fase 4) | `ablacion_atajos.csv`, `ablacion_atajos.json`, `ablacion_semillas.csv` |
+| Verificaciones de robustez (Fase 4) | `verificacion_robustez.json` |
 | Seguridad y respaldo (Fase 4) | `seguridad_respaldo_api.json` |
 
 ### 4. Iniciar el Backend (API REST y Monitoreo)
@@ -914,11 +920,25 @@ Se compararon cuatro escenarios de MLP:
 
 **Análisis de resultados**
 
-El escenario D obtuvo el mayor F1 macro en prueba temporal (0,4794), frente a 0,4763 de la línea base de este experimento. También aumentó la exactitud de 58,29 % a 59,35 %, mejoró el F1 de prioridad alta de 0,7479 a 0,7566 y redujo los errores de dos o más niveles de severidad de 5,24 % a 4,58 %. El tiempo de entrenamiento registrado disminuyó de 73,746 s a 54,319 s.
+En esta ejecución, con una sola semilla, el escenario D obtuvo el mayor F1 macro en prueba temporal (0,4794), frente a 0,4763 de la línea base de este experimento. También aumentó la exactitud de 58,29 % a 59,35 %, mejoró el F1 de prioridad alta de 0,7479 a 0,7566 y redujo los errores de dos o más niveles de severidad de 5,24 % a 4,58 %. El tiempo de entrenamiento registrado disminuyó de 73,746 s a 54,319 s.
 
-No obstante, el recall de la clase CRITICAL disminuyó de 51,81 % a 48,83 % (aproximadamente 2,98 puntos porcentuales), mientras que la proporción de CVE críticos clasificados como HIGH o CRITICAL aumentó de 88,15 % a 89,32 %. El escenario C obtuvo el mayor recall específico de CRITICAL (53,76 %), y el escenario B la mayor cobertura de CRITICAL en prioridad alta (90,18 %). Esto evidencia un compromiso entre la identificación exacta de vulnerabilidades críticas y el rendimiento general del clasificador.
+No obstante, el recall de la clase CRITICAL disminuyó de 51,81 % a 48,83 % (aproximadamente 2,98 puntos porcentuales), mientras que la proporción de CVE críticos clasificados como HIGH o CRITICAL aumentó de 88,15 % a 89,32 %. El escenario C obtuvo el mayor recall específico de CRITICAL (53,76 %), y el escenario B la mayor cobertura de CRITICAL en prioridad alta (90,18 %).
 
 Los escenarios se comparan respecto de la línea base A del mismo experimento, no directamente respecto del F1 macro de 0,4430 obtenido en la validación temporal anterior. Los resultados son experimentales y requieren validación en otras ventanas temporales. El escenario D no reemplaza al MLP actualmente desplegado.
+
+**Repetición con cinco semillas**
+
+Para saber si estas diferencias superan la variación propia del entrenamiento, se repitieron los escenarios A y D con las semillas 42, 1, 2, 3 y 4 (`scripts/ablacion_semillas.py`, CPU Linux). Los valores de la semilla 42 difieren de la tabla anterior porque el entorno de ejecución es distinto.
+
+| Escenario | F1 macro medio | Mínimo a máximo | Recall CRITICAL medio | F1 prioridad alta medio |
+|---|---:|---:|---:|---:|
+| A: línea base | 0,4554 | 0,4241 a 0,4853 | 0,3199 | 0,7473 |
+| D: ambas medidas | 0,4549 | 0,4064 a 0,4798 | 0,3052 | 0,7517 |
+| D con enmascarado completo | 0,4551 | 0,4132 a 0,4870 | 0,3022 | 0,7435 |
+
+La diferencia entre escenarios es menor que la variación entre semillas, por lo que **la ablación no es concluyente**: eliminar los atajos no mejora ni perjudica de forma demostrable el desempeño en esta ventana.
+
+El enmascarado original es parcial. En 3.355 de los 3.493 textos con menciones CVSS queda un resto del puntaje, porque la expresión regular se detiene en el punto decimal. Completarlo no cambió el F1 medio.
 
 **Reproducir el experimento**
 
@@ -926,9 +946,11 @@ Desde la raíz del repositorio, con el entorno virtual activado, las dependencia
 
 ```bash
 python scripts/ablacion_atajos.py
+python scripts/ablacion_semillas.py
+python scripts/verificar_robustez.py
 ```
 
-Este comando genera las tablas y el gráfico del estudio; no sustituye los artefactos del modelo principal en `models/`.
+Estos comandos generan las tablas y el gráfico del estudio; no sustituyen los artefactos del modelo principal en `models/`.
 
 **Evidencia experimental**
 
@@ -936,6 +958,8 @@ Este comando genera las tablas y el gráfico del estudio; no sustituye los artef
 - [Configuración, particiones, semilla y métricas detalladas en JSON](outputs/tablas/ablacion_atajos.json).
 - [Figura comparativa de los cuatro escenarios](outputs/figuras/fig16_ablacion_atajos.png).
 - [Script del experimento](scripts/ablacion_atajos.py).
+- [Resultados con cinco semillas](outputs/tablas/ablacion_semillas.csv) y su [resumen](outputs/tablas/ablacion_semillas_resumen.csv).
+- [Verificaciones de robustez](outputs/tablas/verificacion_robustez.json).
 
 ### 4. Procesamiento automático de archivos CSV en múltiples lotes
 
@@ -978,6 +1002,11 @@ El 70,2 % de los registros exportados corresponde a severidad HIGH
 o CRITICAL. La comparación de los archivos de entrada y salida
 confirmó la coincidencia exacta de sus identificadores.
 
+Esta distribución difiere levemente de `inferencia_sin_calificar.csv`
+(263, 2.509, 4.857 y 1.698) porque la limpieza de texto de la API elimina
+los saltos de línea sin reemplazarlos por espacios, lo que modifica
+252 predicciones.
+
 La latencia acumulada de 924,3 ms corresponde al tiempo interno
 reportado por el backend, no al tiempo HTTP integral. La consulta
 individual observada superó el objetivo de 300 ms. Las mediciones
@@ -995,6 +1024,8 @@ A pesar de las mejoras implementadas, se identifican las siguientes oportunidade
 
 - Ampliar la evaluación temporal utilizando diferentes ventanas de entrenamiento y prueba.
 - Verificar la disponibilidad histórica de los metadatos utilizados como predictores.
+- **Dependencia del mes:** los datos terminan el 6 de noviembre de 2026. Con fecha de diciembre, el F1 macro en prueba baja de 0,594 a 0,541 y cambia el 17,8 % de las predicciones.
+- **Limpieza de texto en la API:** reemplazar los saltos de línea por espacios en `limpiar_texto` y repetir la validación integrada.
 - Extender el estudio de ablación de la Fase 4 a otras ventanas temporales y evaluar la incorporación al modelo desplegado del enmascaramiento de CVSS y la eliminación del calendario, considerando su efecto sobre el recall CRITICAL.
 - Implementar fine-tuning de SecureBERT sobre un conjunto de entrenamiento de mayor tamaño.
 - Optimizar los hiperparámetros del modelo.
